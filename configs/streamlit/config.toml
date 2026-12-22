@@ -1,0 +1,44 @@
+# Default ~/.streamlit/config.toml. Every Streamlit app run by this user picks
+# it up; a project's own .streamlit/config.toml still overrides it per key.
+# Reference: https://docs.streamlit.io/develop/api-reference/configuration/config.toml
+
+[browser]
+gatherUsageStats = false # no telemetry
+
+[server]
+headless = true # never auto-open a browser
+port = 8501
+
+[client]
+toolbarMode = "minimal"
+
+# "Old money": cream paper, forest green, brass and oxblood, serif type.
+[theme]
+base = "light"
+primaryColor = "#1F3D2B"             # deep forest green: buttons, sliders, focus
+backgroundColor = "#F5F0E1"          # cream / ivory paper
+secondaryBackgroundColor = "#EAE3CF" # parchment: inputs, cards
+textColor = "#2B2A26"                # warm charcoal ink
+linkColor = "#7A1F2B"                # oxblood
+borderColor = "#C9B98A"              # muted brass
+showWidgetBorder = true
+baseRadius = "small"                 # restrained, not bubbly
+# Streamlit's built-in families, so no requests to Google Fonts.
+font = "serif"
+headingFont = "serif"
+codeFont = "monospace"
+codeBackgroundColor = "#EDE6D3"
+# forest, oxblood, brass, navy, tobacco, sage
+chartCategoricalColors = ["#1F3D2B", "#7A1F2B", "#B08D57", "#2E4A62", "#6B5B3E", "#8A9A5B"]
+# Continuous scales (exactly ten): cream -> brass -> forest, light to dark.
+chartSequentialColors = [
+  "#F5F0E1", "#E6DCC0", "#D5C69C", "#C2AE7A", "#A89A63",
+  "#8A8A55", "#68784A", "#4A6340", "#335036", "#1F3D2B",
+]
+
+# Green leather sidebar.
+[theme.sidebar]
+backgroundColor = "#1F3D2B"
+secondaryBackgroundColor = "#2A4E38"
+textColor = "#F5F0E1"
+borderColor = "#B08D57"
