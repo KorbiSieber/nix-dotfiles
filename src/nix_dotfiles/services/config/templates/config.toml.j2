@@ -1,0 +1,43 @@
+# {{ HEADER }}
+# Default ~/.streamlit/config.toml. Every Streamlit app run by this user picks
+# it up; a project's own .streamlit/config.toml still overrides it per key.
+# Reference: https://docs.streamlit.io/develop/api-reference/configuration/config.toml
+
+[browser]
+gatherUsageStats = {{ st.browser.gather_usage_stats | toml }}
+
+[server]
+headless = {{ st.server.headless | toml }} # true: never auto-open a browser
+port = {{ st.server.port | toml }}
+
+[client]
+toolbarMode = {{ st.client.toolbar_mode | toml }}
+
+[theme]
+base = {{ st.theme.base | toml }}
+primaryColor = {{ colors.primary | toml }}             # buttons, sliders, focus
+backgroundColor = {{ colors.background | toml }}
+secondaryBackgroundColor = {{ colors.secondary_background | toml }} # inputs, cards
+textColor = {{ colors.text | toml }}
+linkColor = {{ colors.link | toml }}
+borderColor = {{ colors.border | toml }}
+showWidgetBorder = {{ st.theme.show_widget_border | toml }}
+baseRadius = {{ st.theme.base_radius | toml }}
+# Streamlit's built-in generic families, so no requests to Google Fonts.
+font = {{ fonts.body.generic | toml }}
+headingFont = {{ fonts.heading.generic | toml }}
+codeFont = {{ fonts.code.generic | toml }}
+codeBackgroundColor = {{ colors.code_background | toml }}
+chartCategoricalColors = {{ colors.categorical | toml }}
+# Continuous scales (exactly ten), light to dark.
+chartSequentialColors = [
+{% for row in colors.sequential | batch(5) %}
+  {{ row | map("toml") | join(", ") }},
+{% endfor %}
+]
+
+[theme.sidebar]
+backgroundColor = {{ st.sidebar.background | toml }}
+secondaryBackgroundColor = {{ st.sidebar.secondary_background | toml }}
+textColor = {{ st.sidebar.text | toml }}
+borderColor = {{ st.sidebar.border | toml }}

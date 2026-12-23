@@ -1,0 +1,89 @@
+# Single source of truth for the plotting configs.
+# Render with: uv run nix-dotfiles render --out build/
+# then copy build/* into configs/ by hand.
+#
+# "HM": white paper, near-black ink, HM red as accent, blue links, hairlines, square corners,
+# grotesque type. Derived from hm.edu and the charts in the HM annual report 2025
+# (sampled 2026-12-22). Not an official HM template.
+#
+# [HM]      = sampled from HM material (within 1/255 per channel)
+# [adapted] = HM hue, lightness or chroma shifted so it works as a thin line on white
+
+colors:
+  background: "#FFFFFF"           # [HM] page
+  secondary_background: "#F3F3F3" # [HM] section bands, footer: inputs, cards
+  text: "#161616"                 # [HM] ink, also the dark bands
+  primary: "#FC5555"              # [HM] logo red. 3.2:1 on white: fine for fills, too weak for small text
+  link: "#3E46D9"                 # [HM] interaction blue, 6.8:1 on white, so links stay readable
+  border: "#161616"               # [HM] 1px ink outlines: spines, ticks, axis lines, borders
+  grid: "#E2E2E2"                 # [HM] light grey: grid lines (matplotlib and plotly)
+  code_background: "#F3F3F3"      # [HM]
+  # Order matters: slots 1-3 are the most separable, so use them first.
+  # All 15 pairs stay distinct under protanopia and deuteranopia, all are >= 3:1 on white.
+  categorical:
+    - "#FC5555"                   # red     [HM] logo red, same as primary
+    - "#3E46D9"                   # blue    [HM] interaction blue, HM's main chart colour
+    - "#01A797"                   # teal    [adapted] from chart teal #00B1A0
+    - "#965804"                   # ochre   [adapted] from FK11 orange #FF9900
+    - "#876CB0"                   # violet  [HM] chart violet
+    - "#005582"                   # petrol  [adapted] from chart petrol #005478
+  # HM red, light to dark, equal lightness steps (exactly ten).
+  # Step 5 is the primary; the other steps are derived from it.
+  sequential:
+    - "#FFF1F1"
+    - "#FFCFD0"
+    - "#FFACAB"
+    - "#FF8482"
+    - "#FC5555"
+    - "#DF3F42"
+    - "#BE2F34"
+    - "#9D2228"
+    - "#7C181E"
+    - "#5B1115"
+
+fonts:
+  # generic: what Streamlit uses (serif | sans-serif | monospace, no Google Fonts)
+  # stack: what matplotlib and plotly use, first installed font wins
+  # HM's own typeface is not named on the public pages checked. Geist is a close open
+  # match that also keeps I, l and 1 apart (nixpkgs: geist-font).
+  body:
+    generic: sans-serif
+    stack: [Geist, Inter, Helvetica Neue, Arial, Liberation Sans, DejaVu Sans]
+  heading:
+    generic: sans-serif
+    stack: [Geist, Inter, Helvetica Neue, Arial, Liberation Sans, DejaVu Sans]
+  code:
+    generic: monospace
+    stack: [JetBrains Mono, Fira Code, Menlo, Consolas, DejaVu Sans Mono]
+  size: 11
+
+matplotlib:
+  figure: {dpi: 110, constrained_layout: true}
+  savefig: {dpi: 200, bbox: tight}
+  axes:
+    linewidth: 0.8
+    title_location: left
+    title_weight: normal          # HM sets headings in regular; size carries the hierarchy
+    hide_spines: [top, right]     # HM's bar charts also drop left; kept here for x/y data
+    grid: true
+  grid: {linewidth: 0.5}
+  lines: {linewidth: 1.8}
+  mathtext_fontset: stixsans      # sans maths to match the body type
+
+plotly:
+  title_align: left
+  axis: {showline: true, zeroline: false, ticks: outside}
+
+streamlit:
+  browser: {gather_usage_stats: false}  # no telemetry
+  server: {headless: true, port: 8501}  # never auto-open a browser
+  client: {toolbar_mode: minimal}
+  theme:
+    base: light
+    show_widget_border: true
+    base_radius: none                   # every HM button, tile and input is square
+  sidebar:                              # HM's light grey section band, ink text and outlines
+    background: "#F3F3F3"
+    secondary_background: "#FFFFFF"
+    text: "#161616"
+    border: "#161616"

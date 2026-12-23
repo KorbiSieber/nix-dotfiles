@@ -1,63 +1,65 @@
-## Default matplotlibrc: the "old money" theme, matching the Streamlit config.
-## Cream paper, forest green, brass and oxblood, serif type.
+## Generated from theme.yaml by `nix-dotfiles render`. Do not edit by hand.
+## Default matplotlibrc, matching the Streamlit config and the plotly template.
 ## Reference: https://matplotlib.org/stable/users/explain/customizing.html
 
 ## Figure and saving
-figure.facecolor:   F5F0E1   # cream / ivory paper
-figure.edgecolor:   F5F0E1
+figure.facecolor:   FFFFFF   # background
+figure.edgecolor:   FFFFFF
 figure.dpi:         110
 figure.autolayout:  False
 figure.constrained_layout.use: True
-savefig.facecolor:  F5F0E1
-savefig.edgecolor:  F5F0E1
+savefig.facecolor:  FFFFFF
+savefig.edgecolor:  FFFFFF
 savefig.dpi:        200
 savefig.bbox:       tight
 
-## Type: serif, falling back to DejaVu Serif (always bundled with matplotlib)
-font.family:        serif
-font.serif:         EB Garamond, Libre Baskerville, Palatino, Georgia, Times New Roman, DejaVu Serif
+## Type: list the fonts in order of preference; matplotlib uses the first one installed.
+font.family:        sans-serif
+font.monospace: JetBrains Mono, Fira Code, Menlo, Consolas, DejaVu Sans Mono
+font.sans-serif: Geist, Inter, Helvetica Neue, Arial, Liberation Sans, DejaVu Sans
 font.size:          11
-mathtext.fontset:   dejavuserif
-text.color:         2B2A26   # warm charcoal ink
+mathtext.fontset:   stixsans
+text.color:         161616   # text / ink
 
 ## Axes
-axes.facecolor:     F5F0E1
-axes.edgecolor:     C9B98A   # muted brass
+axes.facecolor:     FFFFFF
+axes.edgecolor:     161616   # border
 axes.linewidth:     0.8
-axes.labelcolor:    2B2A26
-axes.titlecolor:    2B2A26
+axes.labelcolor:    161616
+axes.titlecolor:    161616
 axes.titlesize:     large
-axes.titleweight:   bold
+axes.titleweight:   normal
 axes.titlelocation: left
 axes.labelsize:     medium
-axes.spines.top:    False
-axes.spines.right:  False
+axes.spines.top: False
+axes.spines.right: False
+axes.spines.bottom: True
+axes.spines.left: True
 axes.grid:          True
 axes.axisbelow:     True
-## forest, oxblood, brass, navy, tobacco, sage (Streamlit chartCategoricalColors)
-axes.prop_cycle:    cycler('color', ['1F3D2B', '7A1F2B', 'B08D57', '2E4A62', '6B5B3E', '8A9A5B'])
+## Categorical colours (Streamlit chartCategoricalColors, plotly colorway)
+axes.prop_cycle:    cycler('color', ['FC5555', '3E46D9', '01A797', '965804', '876CB0', '005582'])
 
 ## Grid
-grid.color:         C9B98A
+grid.color:         E2E2E2
 grid.linestyle:     -
 grid.linewidth:     0.5
-grid.alpha:         0.5
 
-## Ticks
-xtick.color:        C9B98A
-ytick.color:        C9B98A
-xtick.labelcolor:   2B2A26
-ytick.labelcolor:   2B2A26
+## Ticks: tick marks in the border colour, labels in the text colour
+xtick.color:        161616
+ytick.color:        161616
+xtick.labelcolor:   161616
+ytick.labelcolor:   161616
 xtick.direction:    out
 ytick.direction:    out
 
 ## Lines and patches
 lines.linewidth:    1.8
-patch.edgecolor:    F5F0E1
+patch.edgecolor:    FFFFFF
 patch.linewidth:    0.5
 
 ## Legend
 legend.frameon:     False
-legend.labelcolor:  2B2A26
+legend.labelcolor:  161616
 
 ## Images keep matplotlib's perceptual default colormap (viridis).

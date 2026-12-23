@@ -1,0 +1,31 @@
+{% set axis = {
+  "gridcolor": colors.grid,
+  "linecolor": colors.border,
+  "tickcolor": colors.border,
+  "showline": plotly.axis.showline,
+  "zeroline": plotly.axis.zeroline,
+  "ticks": plotly.axis.ticks,
+} %}
+{
+  "layout": {
+    "paper_bgcolor": {{ colors.background | tojson }},
+    "plot_bgcolor": {{ colors.background | tojson }},
+    "font": {
+      "family": {{ body_family | tojson }},
+      "size": {{ fonts.size | tojson }},
+      "color": {{ colors.text | tojson }}
+    },
+    "colorway": {{ colors.categorical | tojson }},
+    "colorscale": {
+      "sequential": {{ colorscale | tojson }}
+    },
+    "xaxis": {{ axis | tojson }},
+    "yaxis": {{ axis | tojson }},
+    "title": {
+      "x": {{ {"left": 0, "center": 0.5, "right": 1}[plotly.title_align] | tojson }},
+      "xanchor": {{ plotly.title_align | tojson }},
+      "font": {"family": {{ heading_family | tojson }}}
+    },
+    "legend": {"bgcolor": "rgba(0,0,0,0)"}
+  }
+}

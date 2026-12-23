@@ -1,0 +1,65 @@
+## {{ HEADER }}
+## Default matplotlibrc, matching the Streamlit config and the plotly template.
+## Reference: https://matplotlib.org/stable/users/explain/customizing.html
+
+## Figure and saving
+figure.facecolor:   {{ colors.background | mpl_color }}   # background
+figure.edgecolor:   {{ colors.background | mpl_color }}
+figure.dpi:         {{ mpl.figure.dpi }}
+figure.autolayout:  False
+figure.constrained_layout.use: {{ mpl.figure.constrained_layout | mpl_bool }}
+savefig.facecolor:  {{ colors.background | mpl_color }}
+savefig.edgecolor:  {{ colors.background | mpl_color }}
+savefig.dpi:        {{ mpl.savefig.dpi }}
+savefig.bbox:       {{ mpl.savefig.bbox }}
+
+## Type: list the fonts in order of preference; matplotlib uses the first one installed.
+font.family:        {{ fonts.body.generic }}
+{% for key, stack in font_lists.items() %}
+{{ key }}: {{ stack | join(", ") }}
+{% endfor %}
+font.size:          {{ fonts.size }}
+mathtext.fontset:   {{ mpl.mathtext_fontset }}
+text.color:         {{ colors.text | mpl_color }}   # text / ink
+
+## Axes
+axes.facecolor:     {{ colors.background | mpl_color }}
+axes.edgecolor:     {{ colors.border | mpl_color }}   # border
+axes.linewidth:     {{ mpl.axes.linewidth }}
+axes.labelcolor:    {{ colors.text | mpl_color }}
+axes.titlecolor:    {{ colors.text | mpl_color }}
+axes.titlesize:     large
+axes.titleweight:   {{ mpl.axes.title_weight }}
+axes.titlelocation: {{ mpl.axes.title_location }}
+axes.labelsize:     medium
+{% for spine in all_spines %}
+axes.spines.{{ spine }}: {{ (spine not in mpl.axes.hide_spines) | mpl_bool }}
+{% endfor %}
+axes.grid:          {{ mpl.axes.grid | mpl_bool }}
+axes.axisbelow:     True
+## Categorical colours (Streamlit chartCategoricalColors, plotly colorway)
+axes.prop_cycle:    cycler('color', [{% for c in colors.categorical %}'{{ c | mpl_color }}'{% if not loop.last %}, {% endif %}{% endfor %}])
+
+## Grid
+grid.color:         {{ colors.grid | mpl_color }}
+grid.linestyle:     -
+grid.linewidth:     {{ mpl.grid.linewidth }}
+
+## Ticks: tick marks in the border colour, labels in the text colour
+xtick.color:        {{ colors.border | mpl_color }}
+ytick.color:        {{ colors.border | mpl_color }}
+xtick.labelcolor:   {{ colors.text | mpl_color }}
+ytick.labelcolor:   {{ colors.text | mpl_color }}
+xtick.direction:    out
+ytick.direction:    out
+
+## Lines and patches
+lines.linewidth:    {{ mpl.lines.linewidth }}
+patch.edgecolor:    {{ colors.background | mpl_color }}
+patch.linewidth:    0.5
+
+## Legend
+legend.frameon:     False
+legend.labelcolor:  {{ colors.text | mpl_color }}
+
+## Images keep matplotlib's perceptual default colormap (viridis).

@@ -1,44 +1,42 @@
+# Generated from theme.yaml by `nix-dotfiles render`. Do not edit by hand.
 # Default ~/.streamlit/config.toml. Every Streamlit app run by this user picks
 # it up; a project's own .streamlit/config.toml still overrides it per key.
 # Reference: https://docs.streamlit.io/develop/api-reference/configuration/config.toml
 
 [browser]
-gatherUsageStats = false # no telemetry
+gatherUsageStats = false
 
 [server]
-headless = true # never auto-open a browser
+headless = true # true: never auto-open a browser
 port = 8501
 
 [client]
 toolbarMode = "minimal"
 
-# "Old money": cream paper, forest green, brass and oxblood, serif type.
 [theme]
 base = "light"
-primaryColor = "#1F3D2B"             # deep forest green: buttons, sliders, focus
-backgroundColor = "#F5F0E1"          # cream / ivory paper
-secondaryBackgroundColor = "#EAE3CF" # parchment: inputs, cards
-textColor = "#2B2A26"                # warm charcoal ink
-linkColor = "#7A1F2B"                # oxblood
-borderColor = "#C9B98A"              # muted brass
+primaryColor = "#FC5555"             # buttons, sliders, focus
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F3F3F3" # inputs, cards
+textColor = "#161616"
+linkColor = "#3E46D9"
+borderColor = "#161616"
 showWidgetBorder = true
-baseRadius = "small"                 # restrained, not bubbly
-# Streamlit's built-in families, so no requests to Google Fonts.
-font = "serif"
-headingFont = "serif"
+baseRadius = "none"
+# Streamlit's built-in generic families, so no requests to Google Fonts.
+font = "sans-serif"
+headingFont = "sans-serif"
 codeFont = "monospace"
-codeBackgroundColor = "#EDE6D3"
-# forest, oxblood, brass, navy, tobacco, sage
-chartCategoricalColors = ["#1F3D2B", "#7A1F2B", "#B08D57", "#2E4A62", "#6B5B3E", "#8A9A5B"]
-# Continuous scales (exactly ten): cream -> brass -> forest, light to dark.
+codeBackgroundColor = "#F3F3F3"
+chartCategoricalColors = ["#FC5555", "#3E46D9", "#01A797", "#965804", "#876CB0", "#005582"]
+# Continuous scales (exactly ten), light to dark.
 chartSequentialColors = [
-  "#F5F0E1", "#E6DCC0", "#D5C69C", "#C2AE7A", "#A89A63",
-  "#8A8A55", "#68784A", "#4A6340", "#335036", "#1F3D2B",
+  "#FFF1F1", "#FFCFD0", "#FFACAB", "#FF8482", "#FC5555",
+  "#DF3F42", "#BE2F34", "#9D2228", "#7C181E", "#5B1115",
 ]
 
-# Green leather sidebar.
 [theme.sidebar]
-backgroundColor = "#1F3D2B"
-secondaryBackgroundColor = "#2A4E38"
-textColor = "#F5F0E1"
-borderColor = "#B08D57"
+backgroundColor = "#F3F3F3"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#161616"
+borderColor = "#161616"
